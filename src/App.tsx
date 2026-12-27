@@ -1,5 +1,6 @@
 import { Access, profile, creator, accessKey, hasAccess } from './Access'
-import { LockKeyhole } from 'lucide-react'
+import { StudyRoom, TimerKey, useClock } from './StudyRoom'
+import { LockKeyhole, LayoutGrid, List, ArrowDown, Menu } from 'lucide-react'
 import { CourseArt } from './CourseArt'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -14,10 +15,8 @@ import {
   Plus,
   Minus,
   Command,
-  Layers,
   Github,
   Shuffle,
-  Map,
 } from 'lucide-react'
 import { courses, paths, topics, checked } from './data'
 import { Trail } from './Trail'
@@ -35,6 +34,9 @@ function readList(key: string) {
   }
 }
 function App() {
+  const clock = useClock()
+  const [compact, setCompact] = useState(false)
+  const [menu, setMenu] = useState(false)
   const [unlocked, setUnlocked] = useState(hasAccess)
   const [request, setRequest] = useState<
     'browse' | 'course' | 'download' | null
@@ -176,18 +178,31 @@ function App() {
       <a className="skip" href="#catalog">
         Skip to courses
       </a>
-      <header>
+      <header
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') setMenu(false)
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false)
+        }}
+      >
         <div className="nav wrap">
-          <a href="#" className="brand">
-            <span className="brand-icon" />
+          <a href="#" className="brand" aria-label="Afterhours home">
+            <span aria-hidden="true" className="brand-icon" />
             Afterhours
           </a>
-          <nav aria-label="Main">
+          <nav
+            id="links"
+            className={menu ? 'open' : ''}
+            aria-label="Main"
+            onClick={() => setMenu(false)}
+          >
             <a href="#catalog">Courses</a>
-            <a href="#paths">Learning paths</a>
+            <a href="#paths">Study paths</a>
             <a href="#faq">FAQ</a>
           </nav>
           <div className="nav-actions">
+            <TimerKey clock={clock} />
             <button
               className="saved-nav"
               aria-label="Saved courses"
@@ -200,7 +215,7 @@ function App() {
               }}
             >
               <Bookmark size={16} />
-              <b>Saved</b>
+
               <span>{saved.length}</span>
             </button>
             <a
@@ -213,24 +228,31 @@ function App() {
               <img src="./morph.jpg" width="36" height="36" alt="" />
               <span>@{creator}</span>
             </a>
+            <button
+              aria-label="Navigation"
+              aria-expanded={menu}
+              aria-controls="links"
+              className="menu"
+              onClick={() => setMenu(!menu)}
+            >
+              {menu ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
       </header>
       <main>
         <section className="hero">
+          <StudyRoom clock={clock} />
           <div className="hero-grid wrap">
             <div className="hero-copy">
-              <span className="availability">
-                <i /> THE AI COURSE LIBRARY
-              </span>
               <h1>
                 Learn AI
                 <br />
-                for <span>free.</span>
+                <span>after hours.</span>
               </h1>
               <p>
-                14 free courses from Harvard, Google, and more. Pick a path and
-                fit it into your week.
+                {courses.length} free courses from Harvard, Google, and more.
+                Pick a path and study at your own pace.
               </p>
               <div className="hero-actions">
                 {unlocked ? (
@@ -247,113 +269,99 @@ function App() {
                   </button>
                 )}
                 <a className="text-link" href="#paths">
-                  <Map size={18} /> Plan my path
+                  Study paths <ArrowDown size={16} />
                 </a>
               </div>
             </div>
-            <Trail
-              route={route}
-              active={activePath.id}
-              done={done}
-              choose={choosePath}
-              open={setSelected}
-            />
-          </div>
-          <div className="provider-strip wrap">
-            <span>COURSES FROM</span>
-            <b>Hugging Face</b>
-            <b>Microsoft</b>
-            <b>
-              Harvard <small>CS50</small>
-            </b>
-            <b>Google</b>
-            <b>fast.ai</b>
-            <b>Kaggle</b>
           </div>
         </section>
         <section id="catalog" className="catalog wrap">
           <div className="section-head">
-            <div>
-              <h2>
-                Course library<sup>{courses.length}</sup>
-              </h2>
+            <h2>Course library</h2>
+            <div className="catalog-tools">
+              <label className="search-box">
+                <Search size={19} />
+                <input
+                  ref={search}
+                  aria-label="Search courses"
+                  type="search"
+                  placeholder="Search courses…"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <kbd>
+                  <Command size={12} /> K
+                </kbd>
+              </label>
+              <button
+                className="shuffle"
+                aria-label="Surprise me"
+                title="Open a random course"
+                onClick={() =>
+                  setSelected(
+                    courses[Math.floor(Math.random() * courses.length)],
+                  )
+                }
+              >
+                <Shuffle size={17} />
+                <span>Surprise me</span>
+              </button>
+              <div
+                className="view-switch"
+                role="group"
+                aria-label="Course layout"
+              >
+                <button
+                  aria-label="Grid view"
+                  aria-pressed={!compact}
+                  onClick={() => setCompact(false)}
+                >
+                  <LayoutGrid size={18} />
+                </button>
+                <button
+                  aria-label="List view"
+                  aria-pressed={compact}
+                  onClick={() => setCompact(true)}
+                >
+                  <List size={20} />
+                </button>
+              </div>
             </div>
-            <button
-              className="shuffle"
-              onClick={() =>
-                setSelected(courses[Math.floor(Math.random() * courses.length)])
-              }
-            >
-              <Shuffle size={17} />
-              Surprise me
-            </button>
-          </div>
-          <div className="catalog-tools">
-            <label className="search-box">
-              <Search size={19} />
-              <input
-                ref={search}
-                aria-label="Search courses"
-                placeholder="Try agents, Python, Hugging Face…"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              <kbd>
-                <Command size={12} /> K
-              </kbd>
-            </label>
-            <button
-              className={onlySaved ? 'saved-filter active' : 'saved-filter'}
-              aria-pressed={onlySaved}
-              onClick={() => setOnlySaved(!onlySaved)}
-            >
-              <Bookmark size={16} /> {onlySaved ? 'Show all' : 'My shelf'}{' '}
-              {!onlySaved && saved.length > 0 && `(${saved.length})`}
-            </button>
           </div>
           <div className="catalog-layout">
-            <aside>
-              <h3>Find your direction</h3>
-              <div className="topic-list">
-                {['All courses', ...topics].map((t) => (
-                  <button
-                    className={topic === t ? 'active' : ''}
-                    key={t}
-                    aria-pressed={topic === t}
-                    onClick={() => setTopic(t)}
-                  >
-                    {t}
-                    <span>
-                      {t === 'All courses'
-                        ? courses.length
-                        : courses.filter((c) => c.topic === t).length}
-                    </span>
-                  </button>
-                ))}
-              </div>
-              <div className="sidebar-note">
-                <Layers size={22} />
-                <b>A path beats a pile of tabs.</b>
-                <p>
-                  Pick a direction. We’ll line up four courses and a project to
-                  work toward.
-                </p>
-                <a href="#paths">
-                  Find your path <ArrowUpRight size={15} />
-                </a>
-              </div>
-            </aside>
+            <div className="topic-list">
+              {['All courses', ...topics].map((t) => (
+                <button
+                  className={topic === t ? 'active' : ''}
+                  key={t}
+                  aria-pressed={topic === t}
+                  onClick={() => setTopic(t)}
+                >
+                  {t}
+                  <span>
+                    {t === 'All courses'
+                      ? courses.length
+                      : courses.filter((c) => c.topic === t).length}
+                  </span>
+                </button>
+              ))}
+              <button
+                className="saved-filter"
+                aria-pressed={onlySaved}
+                onClick={() => setOnlySaved(!onlySaved)}
+              >
+                <Bookmark
+                  size={15}
+                  fill={onlySaved ? 'currentColor' : 'none'}
+                />{' '}
+                {onlySaved ? 'Show all' : 'Saved'} <span>{saved.length}</span>
+              </button>
+            </div>
             <div>
-              <div className="results-line" aria-live="polite">
-                <span>
-                  {filtered.length}{' '}
-                  {filtered.length === 1 ? 'course' : 'courses'} to explore
-                </span>
-                <span>
-                  Learning material is free <i>↗</i>
-                </span>
+              <div className="sr" aria-live="polite">
+                {filtered.length} courses found
               </div>
-              <div className="course-grid">
+              <div className={'course-grid' + (compact ? ' compact' : '')}>
                 {filtered.map((c) => (
                   <article className="course" key={c.id}>
                     <button
@@ -364,7 +372,6 @@ function App() {
                       <span className="art-label">{c.topic}</span>
                       <CourseArt id={c.id} paused={!!selected || !!request} />
                       <span className="art-footer">
-                        <span>{c.mark}</span>
                         <ArrowUpRight size={20} />
                       </span>
                     </button>
@@ -439,18 +446,9 @@ function App() {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <span className="eyebrow">LESS GUESSWORK, MORE PROGRESS</span>
-                <h2>
-                  Make a little time.
-                  <br />
-                  Build a real thing.
-                </h2>
+                <h2>Study paths</h2>
               </div>
-              <p>
-                Choose your direction and a pace that fits.
-                <br />
-                Your plan goes with you.
-              </p>
+              <p>Choose a project and set your hours per week.</p>
             </div>
             <div
               className="path-tabs"
@@ -495,39 +493,12 @@ function App() {
                 <span>~{Math.ceil(routeHours / hours)} weeks</span>
               </div>
             </div>
-            <div className="route-grid">
-              {route.map((c, i) => (
-                <div
-                  className={`route-step ${done.includes(c.id) ? 'complete' : ''}`}
-                  key={c.id}
-                >
-                  <div className="route-top">
-                    <span>0{i + 1}</span>
-                    <button
-                      onClick={() => toggleDone(c.id)}
-                      aria-label={`${done.includes(c.id) ? 'Mark incomplete' : 'Mark complete'} ${c.title}`}
-                      aria-pressed={done.includes(c.id)}
-                    >
-                      {done.includes(c.id) ? (
-                        <Check size={17} />
-                      ) : (
-                        <Plus size={17} />
-                      )}
-                    </button>
-                  </div>
-                  <span className="route-provider">{c.provider}</span>
-                  <button
-                    className="title-button"
-                    onClick={() => setSelected(c)}
-                  >
-                    <h4>{c.title}</h4>
-                  </button>
-                  <span className="route-time">
-                    ~{c.hours} hours <ArrowRight size={16} />
-                  </span>
-                </div>
-              ))}
-            </div>
+            <Trail
+              route={route}
+              done={done}
+              open={setSelected}
+              toggleDone={toggleDone}
+            />
             <details className="schedule">
               <summary>
                 Weekly schedule · {Math.ceil(routeHours / hours)} weeks{' '}
@@ -541,7 +512,7 @@ function App() {
             </details>
             <div className="project">
               <div>
-                <span className="eyebrow">PUT IT TO WORK</span>
+                <span className="eyebrow">Final project</span>
                 <p>{activePath.project}</p>
               </div>
               <div className="project-actions">
@@ -574,11 +545,7 @@ function App() {
           </div>
         </section>
         <section id="faq" className="faq wrap">
-          <h2>
-            A few things
-            <br />
-            worth knowing.
-          </h2>
+          <h2>FAQ</h2>
           <div>
             {[
               [
@@ -614,8 +581,8 @@ function App() {
         </section>
       </main>
       <footer className="wrap">
-        <a href="#" className="brand">
-          Afterhours
+        <a href="#" className="brand" aria-label="Afterhours home">
+          <span aria-hidden="true" className="brand-icon" /> Afterhours
         </a>
         <span>Free learning materials from the original providers.</span>
         <a

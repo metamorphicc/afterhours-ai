@@ -1,9 +1,9 @@
 .access {
   width: min(440px, 93%);
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid #fff4;
-  box-shadow: 0 12px 70px #0004;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 70px var(--shade);
 }
 .access-body {
   position: relative;
@@ -12,7 +12,7 @@
 .access img {
   display: block;
   border-radius: 100%;
-  border: 2px solid #ff895c;
+  border: 2px solid var(--accent);
   margin-bottom: 24px;
 }
 .access .dismiss {
@@ -27,45 +27,45 @@
   align-items: center;
   gap: 7px;
   letter-spacing: 0.08em;
-  font: 600 12px var(--display);
+  font: 800 12px var(--body);
   margin-bottom: 20px;
 }
 .steps i {
   height: 3px;
   flex: 1;
-  background: #ffffff30;
+  background: var(--line);
 }
 .steps i:first-child {
   margin-left: 10px;
 }
 .steps .reached {
-  background: #ff895c;
+  background: var(--accent);
 }
 .access h2 {
-  font-size: clamp(25px, 6vw, 32px);
-  letter-spacing: -0.05em;
+  font: 400 clamp(36px, 8vw, 46px)/0.93 var(--display);
+  letter-spacing: 0;
   outline: none;
 }
 .access p {
   font-size: 15px;
   line-height: 1.55;
   margin: 13px 0 22px;
-  color: #cdd8d2;
+  color: var(--muted);
 }
 .access p strong {
-  color: var(--paper);
+  color: var(--ink);
 }
 .access p a {
   font-weight: 750;
-  color: #ffab87;
+  color: var(--accent);
 }
 .access .post-link {
   display: flex;
   gap: 10px;
   align-items: center;
   padding: 5px 5px 5px 14px;
-  border: 1px solid #ffffff59;
-  background: #0002;
+  border: 1px solid var(--line);
+  background: var(--base);
   border-radius: 12px;
 }
 .post-link input {
@@ -75,30 +75,30 @@
   outline: none;
 }
 .post-link:focus-within {
-  outline: 2px solid #ff895c;
+  outline: 2px solid var(--accent);
 }
 .post-link input::placeholder {
-  color: #bdc4c0;
+  color: var(--muted);
 }
 .post-link button {
   padding: 0 14px;
   min-height: 44px;
   font-size: 14px;
-  background: #ffffff19;
+  background: var(--hover);
   border-radius: 8px;
 }
 .access .advance {
   margin-top: 16px;
   min-height: 50px;
   width: 100%;
-  color: var(--ink);
-  background: #ff895c;
-  border-radius: 12px;
+  color: var(--paper);
+  background: var(--accent);
+  border-radius: 8px;
   font-size: 16px;
   font-weight: 800;
 }
 .access .advance:hover:not(:disabled) {
-  background: #ffa479;
+  background: var(--accent-hover);
 }
 .access .subaction {
   display: flex;
@@ -115,7 +115,7 @@
   cursor: pointer;
 }
 .attest input {
-  accent-color: #ff895c;
+  accent-color: var(--accent);
   width: 20px;
   height: 20px;
 }
@@ -125,18 +125,18 @@
   justify-content: center;
   text-align: center;
   gap: 6px;
-  color: #bdc4c0;
+  color: var(--muted);
   font-size: 12px;
   margin: 17px auto 0;
 }
 .access [role='alert'] {
-  color: #ffb89b;
+  color: var(--alert);
   margin: 10px 0 0;
   font-size: 13px;
   overflow-wrap: anywhere;
 }
 .access :focus-visible:not(h2, input) {
-  outline-color: #ff895c;
+  outline-color: var(--accent);
 }
 @media (max-width: 440px) {
   .access-body {
@@ -150,55 +150,5 @@
   }
   .access small {
     font-size: 11px;
-  }
-}
-@media (max-width: 760px) {
-  .nav .author span {
-    display: inline;
-    font-size: 12px;
-  }
-  .nav .author {
-    gap: 6px;
-  }
-  .nav .author img {
-    width: 29px;
-    height: 29px;
-  }
-  .nav-actions {
-    gap: 8px;
-  }
-  .nav-actions .saved-nav {
-    padding: 0 5px;
-    border: none;
-  }
-  .nav .brand {
-    font-size: 21px;
-    gap: 5px;
-  }
-  .nav .brand-icon {
-    width: 26px;
-  }
-}
-@media (max-width: 385px) {
-  .nav .author span {
-    font-size: 11px;
-  }
-  .nav-actions .saved-nav span {
-    display: none;
-  }
-  .nav-actions .saved-nav {
-    width: 40px;
-    padding: 0;
-  }
-  .nav-actions {
-    gap: 0;
-  }
-  .nav .brand {
-    font-size: 19px;
-  }
-}
-@media (max-width: 342px) {
-  .nav .brand-icon {
-    display: none;
   }
 }

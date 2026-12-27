@@ -1,0 +1,27 @@
+:root {
+  --paper: #100e1c;
+  --ink: #faf7ff;
+  --card: #1b182b;
+  --base: #0d0a1c;
+  --hero: #0c091e;
+  --muted: #bbb6d1;
+  --quiet: #aaa4c0;
+  --accent: #94f9ce;
+  --accent-hover: #bbffdf;
+  --key: #538e80;
+  --focus: #c6abff;
+  --rule: #343047;
+  --line: #494360;
+  --hover: #29243f;
+  --faint: #ffffff14;
+  --glass: #100b21d9;
+  --shade: #070513ce;
+  --alert: #ffb5a9;
+  --star: #fff7bf;
+  --crt: #181932;
+  --neon: #84ffb24d;
+  --display: 'Jersey 10', monospace;
+  --body: 'Manrope Variable', sans-serif;
+  --space: clamp(20px, 6.1vw, 120px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
