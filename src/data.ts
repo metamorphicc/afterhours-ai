@@ -17,7 +17,7 @@ export type Course = {
   art: 'orbit' | 'wave' | 'grid' | 'flow'
   tint: string
 }
-export const checked = '26 December 2026'
+export const checked = '27 December 2026'
 export const courses: Course[] = [
   {
     id: 'hf-agents',
@@ -241,7 +241,7 @@ export const courses: Course[] = [
     topic: 'Foundations',
     level: 'Go deeper',
     format: 'Lectures + projects',
-    hours: 60,
+    hours: 90,
     description:
       'Search, uncertainty, learning and language. Learn the ideas by implementing them.',
     outcome:
@@ -332,3 +332,4 @@ export const paths = [
       'Choose a public dataset. Build a baseline, explain the errors and publish a reproducible notebook.',
   },
 ]
+
