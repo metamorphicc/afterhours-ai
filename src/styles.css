@@ -525,14 +525,65 @@ footer {
   background: #98c3ce;
 }
 .art {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  stroke: var(--ink);
-  stroke-width: 1.4;
+  object-fit: cover;
+  pointer-events: none;
   transition: transform 0.5s var(--ease);
 }
-.art .solid {
-  fill: var(--ink);
+.art-label {
+  z-index: 1;
+}
+.nav-actions,
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-actions {
+  gap: 22px;
+}
+.author {
+  font-size: 14px;
+  min-height: 44px;
+}
+.author:hover {
+  color: var(--focus);
+}
+.author img {
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+}
+@media (max-width: 980px) {
+  .nav-actions {
+    gap: 12px;
+  }
+  .saved-nav b {
+    display: none;
+  }
+  .saved-nav {
+    padding-inline: 10px;
+  }
+  .author span {
+    display: none;
+  }
+}
+@media (min-width: 430px) and (max-width: 760px) {
+  .author span {
+    display: inline;
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .nav-actions {
+    gap: 7px;
+  }
+  .nav-actions .saved-nav {
+    padding-inline: 6px;
+    gap: 5px;
+  }
 }
 .art-label,
 .art-footer {

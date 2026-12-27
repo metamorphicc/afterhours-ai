@@ -1,3 +1,4 @@
+import { CourseArt } from './CourseArt'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowUpRight,
@@ -30,67 +31,6 @@ function readList(key: string) {
   } catch {
     return []
   }
-}
-function Art({
-  type,
-  large = false,
-}: {
-  type: Course['art']
-  large?: boolean
-}) {
-  return (
-    <svg
-      className={`art ${large ? 'large' : ''}`}
-      viewBox="0 0 400 220"
-      fill="none"
-      aria-hidden="true"
-    >
-      {type === 'orbit' && (
-        <g transform="translate(200 110) rotate(-23)">
-          {Array.from({ length: 10 }, (_, i) => (
-            <ellipse
-              key={i}
-              rx={36 + i * 11}
-              ry={76 - i * 4}
-              transform={`rotate(${i * 13})`}
-            />
-          ))}
-          <circle r="8" className="solid" />
-        </g>
-      )}
-      {type === 'wave' && (
-        <g>
-          {Array.from({ length: 21 }, (_, i) => (
-            <path
-              key={i}
-              d={`M40 ${50 + i * 6} C130 ${200 + i * 2}, 140 ${-110 + i * 13}, 220 ${65 + i * 5} S310 ${200 - i * 2}, 370 ${80 + i * 5}`}
-            />
-          ))}
-        </g>
-      )}
-      {type === 'grid' && (
-        <g transform="translate(200 110) rotate(-25)">
-          {Array.from({ length: 11 }, (_, i) => (
-            <g key={i}>
-              <ellipse rx={40 + i * 8} ry={12 + i * 6} />
-              <path d={`M${-110 + i * 22} -70 L${-90 + i * 18} 70`} />
-            </g>
-          ))}
-        </g>
-      )}
-      {type === 'flow' && (
-        <g>
-          {Array.from({ length: 12 }, (_, i) => (
-            <path
-              key={i}
-              d={`M45 ${30 + i * 14} H${100 + i * 7} Q${160 + i * 3} ${30 + i * 14}, 200 110 T${300 - i * 3} ${30 + i * 14} H355`}
-            />
-          ))}
-          <circle cx="200" cy="110" r="24" className="solid" />
-        </g>
-      )}
-    </svg>
-  )
 }
 function App() {
   const [saved, setSaved] = useState(() => readList('afterhours-saved'))
@@ -212,18 +152,32 @@ function App() {
             <a href="#paths">Learning paths</a>
             <a href="#faq">FAQ</a>
           </nav>
-          <button
-            className="saved-nav"
-            aria-pressed={onlySaved}
-            onClick={() => {
-              setQuery('')
-              setTopic('All courses')
-              setOnlySaved(!onlySaved)
-              document.getElementById('catalog')?.scrollIntoView()
-            }}
-          >
-            <Bookmark size={16} /> Saved <span>{saved.length}</span>
-          </button>
+          <div className="nav-actions">
+            <button
+              className="saved-nav"
+              aria-pressed={onlySaved}
+              onClick={() => {
+                setQuery('')
+                setTopic('All courses')
+                setOnlySaved(!onlySaved)
+                document.getElementById('catalog')?.scrollIntoView()
+              }}
+            >
+              <Bookmark size={16} />
+              <b>Saved</b>
+              <span>{saved.length}</span>
+            </button>
+            <a
+              className="author"
+              href="https://x.com/morpphhhaw"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Morph on X, @morpphhhaw"
+            >
+              <img src="./morph.jpg" width="36" height="36" alt="" />
+              <span>@morpphhhaw</span>
+            </a>
+          </div>
         </div>
       </header>
       <main>
@@ -362,7 +316,7 @@ function App() {
                       onClick={() => setSelected(c)}
                     >
                       <span className="art-label">{c.topic}</span>
-                      <Art type={c.art} />
+                      <CourseArt id={c.id} paused={!!selected} />
                       <span className="art-footer">
                         <span>{c.mark}</span>
                         <ArrowUpRight size={20} />
@@ -643,7 +597,7 @@ function App() {
               <X size={21} />
             </button>
             <div className={`detail-art ${selected.tint}`}>
-              <Art type={selected.art} large />
+              <CourseArt id={selected.id} />
             </div>
             <div className="detail-body">
               <span className="eyebrow">

@@ -169,11 +169,7 @@ dialog::backdrop {
   background: #14231ed1;
 }
 .detail-art {
-  aspect-ratio: 3.3;
-}
-.detail-art svg {
-  position: absolute;
-  height: 153%;
+  aspect-ratio: 2;
 }
 .detail-body {
   padding: 26px;
@@ -251,7 +247,7 @@ dialog::backdrop {
     border-color: var(--focus);
   }
   .course:hover .art {
-    transform: scale(1.09) rotate(-5deg);
+    transform: scale(1.035);
   }
   .topic-list button:not(.active):hover {
     background: var(--card);
@@ -487,7 +483,7 @@ dialog::backdrop {
     margin: 0;
   }
   .course-art {
-    aspect-ratio: 2.1;
+    aspect-ratio: 1.84;
   }
   .results-line span:last-child {
     display: none;

@@ -14,7 +14,6 @@ export type Course = {
   prerequisites: string
   catch: string
   url: string
-  art: 'orbit' | 'wave' | 'grid' | 'flow'
   tint: string
 }
 export const checked = '27 December 2026'
@@ -35,7 +34,6 @@ export const courses: Course[] = [
     catch:
       'Learning material is free. Some hosted models and inference services may cost extra. A free account is needed for hosted assignments.',
     url: 'https://huggingface.co/learn/agents-course/unit0/introduction',
-    art: 'orbit',
     tint: 'peach',
   },
   {
@@ -54,7 +52,6 @@ export const courses: Course[] = [
     catch:
       'The curriculum is free. Cloud and API usage for exercises may incur charges. Use local alternatives where supported.',
     url: 'https://github.com/microsoft/generative-ai-for-beginners',
-    art: 'grid',
     tint: 'lilac',
   },
   {
@@ -73,7 +70,6 @@ export const courses: Course[] = [
     catch:
       'Course videos and notebooks are free. GPU hosting may have limits or cost extra. This is the 2022 course, with a follow-on part available.',
     url: 'https://course.fast.ai/',
-    art: 'wave',
     tint: 'sage',
   },
   {
@@ -93,7 +89,6 @@ export const courses: Course[] = [
     catch:
       'Free learning material. A Kaggle account is required to save work and complete exercises.',
     url: 'https://www.kaggle.com/learn/python',
-    art: 'flow',
     tint: 'sand',
   },
   {
@@ -112,7 +107,6 @@ export const courses: Course[] = [
       'Python basics. Take the Python micro-course first if needed.',
     catch: 'Kaggle Learn is free. Sign in to run and submit the exercises.',
     url: 'https://www.kaggle.com/learn/intro-to-machine-learning',
-    art: 'grid',
     tint: 'sky',
   },
   {
@@ -132,7 +126,6 @@ export const courses: Course[] = [
     catch:
       'The course material is publicly available. Interactive exercises may use hosted notebooks and require sign-in.',
     url: 'https://developers.google.com/machine-learning/crash-course',
-    art: 'orbit',
     tint: 'sage',
   },
   {
@@ -152,7 +145,6 @@ export const courses: Course[] = [
     catch:
       'Course content is free. Training and inference hardware may cost extra. Start with the small examples.',
     url: 'https://huggingface.co/learn/llm-course/chapter1/1',
-    art: 'wave',
     tint: 'lilac',
   },
   {
@@ -171,7 +163,6 @@ export const courses: Course[] = [
     catch:
       'Reading is free. Hosted deployments and model providers have their own usage limits and pricing.',
     url: 'https://huggingface.co/learn/mcp-course/unit0/introduction',
-    art: 'flow',
     tint: 'sky',
   },
   {
@@ -190,7 +181,6 @@ export const courses: Course[] = [
     catch:
       'The open curriculum is free. Example cloud services and model API calls can cost money.',
     url: 'https://github.com/microsoft/ai-agents-for-beginners',
-    art: 'orbit',
     tint: 'sand',
   },
   {
@@ -210,7 +200,6 @@ export const courses: Course[] = [
     catch:
       '2022 lecture and lab material is free. Tools and infrastructure in the labs may have changed or carry usage costs.',
     url: 'https://fullstackdeeplearning.com/course/2022/',
-    art: 'flow',
     tint: 'peach',
   },
   {
@@ -230,7 +219,6 @@ export const courses: Course[] = [
     catch:
       'The public lessons are free. Managed compute and infrastructure used in examples may cost extra.',
     url: 'https://madewithml.com/',
-    art: 'grid',
     tint: 'sage',
   },
   {
@@ -250,7 +238,6 @@ export const courses: Course[] = [
     catch:
       'OpenCourseWare materials are free. Optional verified edX credentials cost money. Submission and feedback may require an account.',
     url: 'https://cs50.harvard.edu/ai/',
-    art: 'orbit',
     tint: 'sand',
   },
   {
@@ -270,7 +257,6 @@ export const courses: Course[] = [
     catch:
       'The curriculum is free and open source. Optional cloud environments have separate terms.',
     url: 'https://github.com/microsoft/ML-For-Beginners',
-    art: 'grid',
     tint: 'lilac',
   },
   {
@@ -289,7 +275,6 @@ export const courses: Course[] = [
     catch:
       'Course material is free. Large audio models and hosted inference can require paid compute.',
     url: 'https://huggingface.co/learn/audio-course/chapter0/introduction',
-    art: 'wave',
     tint: 'sky',
   },
 ]
@@ -332,4 +317,3 @@ export const paths = [
       'Choose a public dataset. Build a baseline, explain the errors and publish a reproducible notebook.',
   },
 ]
-
