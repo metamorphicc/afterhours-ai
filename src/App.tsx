@@ -214,10 +214,11 @@ function App() {
           </nav>
           <button
             className="saved-nav"
+            aria-pressed={onlySaved}
             onClick={() => {
               setQuery('')
               setTopic('All courses')
-              setOnlySaved(true)
+              setOnlySaved(!onlySaved)
               document.getElementById('catalog')?.scrollIntoView()
             }}
           >
@@ -306,8 +307,8 @@ function App() {
               aria-pressed={onlySaved}
               onClick={() => setOnlySaved(!onlySaved)}
             >
-              <Bookmark size={16} /> My shelf{' '}
-              {saved.length > 0 && `(${saved.length})`}
+              <Bookmark size={16} /> {onlySaved ? 'Show all' : 'My shelf'}{' '}
+              {!onlySaved && saved.length > 0 && `(${saved.length})`}
             </button>
           </div>
           <div className="catalog-layout">
@@ -318,6 +319,7 @@ function App() {
                   <button
                     className={topic === t ? 'active' : ''}
                     key={t}
+                    aria-pressed={topic === t}
                     onClick={() => setTopic(t)}
                   >
                     {t}
@@ -526,6 +528,17 @@ function App() {
                 </div>
               ))}
             </div>
+            <details className="schedule">
+              <summary>
+                Weekly schedule · {Math.ceil(routeHours / hours)} weeks{' '}
+                <Plus size={18} />
+              </summary>
+              {schedule(route, hours)
+                .split('\n')
+                .map((line) => (
+                  <p key={line}>{line.slice(2)}</p>
+                ))}
+            </details>
             <div className="project">
               <div>
                 <span className="eyebrow">PUT IT TO WORK</span>

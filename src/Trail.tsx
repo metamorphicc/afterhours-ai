@@ -224,7 +224,7 @@ export function Trail({
   const step = (delta: number) =>
     choose(paths[(n + delta + paths.length) % paths.length].id)
   return (
-    <div className="trail">
+    <div className={'trail ' + active}>
       <div
         className="picture"
         onPointerMove={(e) => {
@@ -240,7 +240,16 @@ export function Trail({
       >
         <Landscape />
         <svg className="road" viewBox="0 0 720 470" aria-hidden="true">
-          <path d="M147 384C262 360 148 340 251 314 S442 321 394 272 S295 246 335 211 S469 190 468 95" />
+          <path
+            key={active}
+            d={
+              [
+                'M147 384C262 360 148 340 251 314 S442 321 394 272 S295 246 335 211 S469 190 468 95',
+                'M575 377 Q610 320 470 311 T300 271 Q260 236 411 213 T468 95',
+                'M190 359 Q210 318 354 328 T493 264 Q460 240 407 236 T365 188 Q380 162 421 155 T468 95',
+              ][n]
+            }
+          />
         </svg>
         {route.map((c, i) => (
           <button
@@ -266,7 +275,7 @@ export function Trail({
         <button aria-label="Previous path" onClick={() => step(-1)}>
           <ChevronLeft size={17} />
         </button>
-        <a href="#paths">
+        <a aria-live="polite" href="#paths">
           {paths[n].name} <small>{n + 1} / 3</small>
         </a>
         <button aria-label="Next path" onClick={() => step(1)}>
