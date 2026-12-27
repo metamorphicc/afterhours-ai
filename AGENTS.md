@@ -1,3 +1,7 @@
+# Site planning
+
+For a new site, present the plan before starting implementation. Use SITE-PLAN.md as the reference and keep each new project in its own folder.
+
 # Project boundaries
 
 Work only inside this repository when changing Afterhours. Do not scan or index sibling projects, Downloads, or the user's other repositories. Start with README.md and the files relevant to the requested change. Search with rg and restrict the paths.
@@ -17,3 +21,4 @@ Use main unless the user asks for another branch. Never use codex or model/AI na
 # Design
 
 Read docs/DESIGN.md before visual changes. Keep reduced-motion support, keyboard access, real functionality, and local storage error handling. Do not copy reference code or assets.
+

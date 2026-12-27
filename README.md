@@ -1,0 +1,25 @@
+# Afterhours
+
+[Explore the course library](https://metamorphicc.github.io/afterhours-ai/) · [Plan a six-hour week](https://metamorphicc.github.io/afterhours-ai/?path=agents&hours=6#paths)
+
+![Afterhours course map](public/preview.png)
+
+Start with Python, build an agent, or learn to ship a machine learning model. Choose a weekly time budget and download a Markdown plan with course links, prerequisites and a final project. The 14 course entries link to their original providers. The titles are editorial descriptions. Time estimates include practice. Optional compute, certificates and hosted services may cost extra.
+
+## Run locally
+
+Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. For a production check, run `npm run build` and `npm run preview`. GitHub Actions publishes the static build from main to GitHub Pages.
+
+## Change the site
+
+- [Catalog](src/data.ts) holds course links, access notes, hour estimates and ordered paths.
+- [Trail](src/Trail.tsx) draws the landscape and lets readers choose a path.
+- [Planner](src/planner.ts) splits the courses into weeks.
+- [Interface](src/App.tsx) handles search, local progress and exports.
+- [Visual notes](docs/DESIGN.md) and [site planning checklist](SITE-PLAN.md) describe design decisions and future work.
+
+Bookmarks and progress live in the current browser. Shared URLs include the chosen path and pace. Visitors can use the library without signing in.
+
+## Release check
+
+Verify that links still lead to free material. Try a missing search, a saved course after reload, the three trail selectors and a plan export. An eight-hour ML engineer plan should contain 13 weeks with the present course estimates. Check mobile widths and keyboard navigation before publishing.
