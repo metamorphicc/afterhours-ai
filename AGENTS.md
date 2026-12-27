@@ -1,6 +1,6 @@
 # Site planning
 
-For a new site, present the plan before starting implementation. Use SITE-PLAN.md as the reference and keep each new project in its own folder.
+Make an internal plan only before starting a new site. For edits to existing sites, go directly to the requested work. Share a plan only when asked. Use SITE-PLAN.md as the reference and keep each new project in its own folder.
 
 # Project boundaries
 
@@ -21,4 +21,5 @@ Use main unless the user asks for another branch. Never use codex or model/AI na
 # Design
 
 Read docs/DESIGN.md before visual changes. Keep reduced-motion support, keyboard access, real functionality, and local storage error handling. Do not copy reference code or assets.
+
 
