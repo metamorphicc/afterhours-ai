@@ -567,7 +567,7 @@ footer {
     padding-inline: 10px;
   }
   .author span {
-    display: none;
+    font-size: 12px;
   }
 }
 @media (min-width: 430px) and (max-width: 760px) {

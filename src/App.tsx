@@ -1,3 +1,5 @@
+import { Access, profile, creator, accessKey, hasAccess } from './Access'
+import { LockKeyhole } from 'lucide-react'
 import { CourseArt } from './CourseArt'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -33,6 +35,35 @@ function readList(key: string) {
   }
 }
 function App() {
+  const [unlocked, setUnlocked] = useState(hasAccess)
+  const [request, setRequest] = useState<
+    'browse' | 'course' | 'download' | null
+  >(null)
+  function unlock() {
+    setUnlocked(true)
+    try {
+      localStorage.setItem(accessKey, 'yes')
+    } catch {
+      setStorageError(true)
+    }
+    setRequest(null)
+    if (request === 'download') exportPlan()
+    if (request === 'browse') {
+      setQuery('')
+      setOnlySaved(false)
+      setTopic('All courses')
+      requestAnimationFrame(() =>
+        document.getElementById('catalog')?.scrollIntoView(),
+      )
+    }
+    if (request === 'course')
+      requestAnimationFrame(() =>
+        dialog.current
+          ?.querySelector<HTMLAnchorElement>('.detail-actions a')
+          ?.focus(),
+      )
+  }
+
   const [saved, setSaved] = useState(() => readList('afterhours-saved'))
   const [done, setDone] = useState(() => readList('afterhours-done'))
   const [storageError, setStorageError] = useState(false)
@@ -71,7 +102,11 @@ function App() {
   }, [saved, done])
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (!dialog.current?.open && (e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if (
+        !document.querySelector('dialog[open]') &&
+        (e.ctrlKey || e.metaKey) &&
+        e.key === 'k'
+      ) {
         e.preventDefault()
         document.getElementById('catalog')?.scrollIntoView()
         search.current?.focus({ preventScroll: true })
@@ -155,6 +190,7 @@ function App() {
           <div className="nav-actions">
             <button
               className="saved-nav"
+              aria-label="Saved courses"
               aria-pressed={onlySaved}
               onClick={() => {
                 setQuery('')
@@ -169,13 +205,13 @@ function App() {
             </button>
             <a
               className="author"
-              href="https://x.com/morpphhhaw"
+              href={profile}
               target="_blank"
               rel="noreferrer"
               aria-label="Morph on X, @morpphhhaw"
             >
               <img src="./morph.jpg" width="36" height="36" alt="" />
-              <span>@morpphhhaw</span>
+              <span>@{creator}</span>
             </a>
           </div>
         </div>
@@ -185,7 +221,7 @@ function App() {
           <div className="hero-grid wrap">
             <div className="hero-copy">
               <span className="availability">
-                <i /> THE OPEN COURSE LIBRARY
+                <i /> THE AI COURSE LIBRARY
               </span>
               <h1>
                 Learn AI
@@ -197,9 +233,19 @@ function App() {
                 fit it into your week.
               </p>
               <div className="hero-actions">
-                <a className="button primary" href="#catalog">
-                  Browse courses <ArrowRight size={18} />
-                </a>
+                {unlocked ? (
+                  <a className="button primary" href="#catalog">
+                    Browse courses <ArrowRight size={18} />
+                  </a>
+                ) : (
+                  <button
+                    className="button primary"
+                    onClick={() => setRequest('browse')}
+                  >
+                    <LockKeyhole size={16} />
+                    Unlock courses
+                  </button>
+                )}
                 <a className="text-link" href="#paths">
                   <Map size={18} /> Plan my path
                 </a>
@@ -316,7 +362,7 @@ function App() {
                       onClick={() => setSelected(c)}
                     >
                       <span className="art-label">{c.topic}</span>
-                      <CourseArt id={c.id} paused={!!selected} />
+                      <CourseArt id={c.id} paused={!!selected || !!request} />
                       <span className="art-footer">
                         <span>{c.mark}</span>
                         <ArrowUpRight size={20} />
@@ -500,8 +546,21 @@ function App() {
               </div>
               <div className="project-actions">
                 <span>{progress} of 4 courses completed</span>
-                <button className="button primary" onClick={exportPlan}>
-                  Download your plan <Download size={17} />
+                <button
+                  className="button primary"
+                  onClick={() =>
+                    unlocked ? exportPlan() : setRequest('download')
+                  }
+                >
+                  {unlocked ? (
+                    <>
+                      Download your plan <Download size={17} />
+                    </>
+                  ) : (
+                    <>
+                      Unlock your plan <LockKeyhole size={17} />
+                    </>
+                  )}
                 </button>
                 <button className="share-button" onClick={share}>
                   Copy path link <ArrowUpRight size={15} />
@@ -522,6 +581,10 @@ function App() {
           </h2>
           <div>
             {[
+              [
+                'How do I unlock the library?',
+                'Paste a link to a post by @morpphhhaw on X, follow the account and confirm. This browser remembers your access to all 14 course links and downloads. Your link stays on this device.',
+              ],
               [
                 'Is every course really free?',
                 'All listed learning material is available for free from the original provider. Some exercises use paid APIs or compute, and some platforms sell optional certificates. Each course has an access note so you can check before starting.',
@@ -597,7 +660,7 @@ function App() {
               <X size={21} />
             </button>
             <div className={`detail-art ${selected.tint}`}>
-              <CourseArt id={selected.id} />
+              <CourseArt id={selected.id} paused={!!request} />
             </div>
             <div className="detail-body">
               <span className="eyebrow">
@@ -619,14 +682,24 @@ function App() {
                 </dd>
               </dl>
               <div className="detail-actions">
-                <a
-                  className="button primary"
-                  href={selected.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Open course <ArrowUpRight size={18} />
-                </a>
+                {unlocked ? (
+                  <a
+                    className="button primary"
+                    href={selected.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open course <ArrowUpRight size={18} />
+                  </a>
+                ) : (
+                  <button
+                    className="button primary"
+                    onClick={() => setRequest('course')}
+                  >
+                    <LockKeyhole size={16} />
+                    Unlock course
+                  </button>
+                )}
                 <button
                   className="button"
                   onClick={() => toggleSave(selected.id)}
@@ -640,6 +713,7 @@ function App() {
           </>
         )}
       </dialog>
+      {request && <Access cancel={() => setRequest(null)} finish={unlock} />}
     </>
   )
 }

@@ -18,8 +18,15 @@ Use Node.js 24 and npm. Run `npm ci`, then `npm run dev`. For a production check
 - [Interface](src/App.tsx) handles search, local progress and exports.
 - [Visual notes](docs/DESIGN.md) and [site planning checklist](SITE-PLAN.md) describe design decisions and future work.
 
-Bookmarks and progress live in the current browser. Shared URLs include the chosen path and pace. Visitors can use the library without signing in.
+Bookmarks and progress live in the current browser. Shared URLs include the chosen path and pace. Visitors can preview the library without signing in. Course links and downloads use a browser-local unlock. Visitors paste a link to a post by [Morph](https://x.com/morpphhhaw), open the X follow page and confirm. Only the URL format and author handle are checked locally. Neither the post nor the follow is verified by an API. The browser stores a flag, never the post URL. This is a soft gate for public resources.
 
 ## Release check
 
 Verify that links still lead to free material. Try a missing search, a saved course after reload, the three trail selectors and a plan export. An eight-hour ML engineer plan should contain 13 weeks with the present course estimates. Check mobile widths and keyboard navigation before publishing.
+
+
+## Cover animation
+
+Each course ID maps to an MP4 and a WebP poster in public/loops. Offscreen covers pause. Reduced motion uses posters. The 3D tools are optional and only needed to rebuild the included clips.
+
+From the repo root, use Blender 5.2 in background mode with `blender -b -t 3 --python-exit-code 1 -P tools/meshes.py`. This produces Blender components and mesh buffers under test-results/shapes. Then use Python with NumPy, Pillow, ModernGL, glcontext and imageio-ffmpeg installed on a machine with OpenGL 3.3. Run `python tools/render.py --preview` to check stills and `python tools/render.py` to encode the collection. Pass one or more course IDs instead to update selected clips.
